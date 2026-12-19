@@ -761,7 +761,7 @@ async function writeHello(){
   const oc = document.createElement('canvas'); oc.width = w; oc.height = h; const o = oc.getContext('2d');
   const hasScript = !!document.fonts && [...document.fonts].some(f => f.family.replace(/["']/g,'') === 'Pinyon Script' && f.status === 'loaded');
   o.font = hasScript ? `${size}px "Pinyon Script", cursive` : `italic 400 ${size*.66}px "Cormorant Garamond", "Crimson Text", Georgia, serif`; o.textAlign = 'center'; o.textBaseline = 'middle';
-  o.lineJoin = 'round'; o.lineWidth = Math.max(6, size * .085); o.strokeStyle = '#000'; o.fillStyle = '#000';
+  o.lineJoin = 'round'; o.lineWidth = hasScript ? Math.max(3, size * .042) : Math.max(5, size * .07); o.strokeStyle = '#000'; o.fillStyle = '#000';
   o.shadowColor = '#000'; o.shadowBlur = 3;
   const ty = (top + bot) / 2;
   o.strokeText('Hi,', w * .34, ty - size * .5); o.fillText('Hi,', w * .34, ty - size * .5);
