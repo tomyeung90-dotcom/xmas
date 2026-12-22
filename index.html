@@ -639,12 +639,12 @@ function paintRoom(){
   needles(g, pts, r, 15*q, 13, ['#0f3436','#164643','#1d5a50','#123c42']); needles(g, pts, r, 13*q, 8, ['#2f7a68','#3e8d78','#246456']); needles(g, pts, r, 11*q, 2, ['#cfe3f0','#a9cbdc']); tip.forEach((t, i) => needles(g, [t], r, (12 - i*.42)*q, 11 - Math.floor(i/3), ['#164643','#1d5a50','#2f7a68','#3e8d78']));
   const ball = (X, Y, z, a, b) => { const k = g.createRadialGradient(X - z*.35, Y - z*.4, z*.08, X, Y, z); k.addColorStop(0, '#fff'); k.addColorStop(.28, a); k.addColorStop(1, b); g.fillStyle = k; g.beginPath(); g.arc(X, Y, z, 0, TAU); g.fill(); };
   pts.forEach(([X,Y], i) => { if (i % 13 === 5) ball(X + (r()-.5)*9, Y + 4 + r()*5, 5.2*q, ...(i % 2 ? ['#e6ecf7','#7488b0'] : ['#ecca86','#8c6530'])); if (i % 11 === 2) for (let k = 0; k < 3; k++) ball(X + [-3,3,0][k], Y + [0,0,-4][k], 2.5*q, '#d8584c', '#771d2a'); if (i % 8 === 3) lt.push([X + (r()-.5)*10, Y + (r()-.5)*8]); });
-  const la = fit($('#bulbA'), W, H, 1), lb = fit($('#bulbB'), W, H, 1); lt.forEach(([X,Y], i) => spr(i % 2 ? la : lb, GLOW.bulb, X, Y, 15*q, 1));
+  let drape = null;
   // velvet curtains, gathered at gold cords
   const rod = y - 40, tie = y + h*.6, wt = Math.max(x + w*.035, 46), wn = Math.max(x*.4, 15), wb = wt*1.06;
   [0, 1].forEach(sd => { g.save(); if (sd){ g.translate(W, 0); g.scale(-1, 1); }
     const E = t => [[wt*t, rod],[wt*t*.98, y + h*.26],[wn*t*1.5, tie - 70],[wn*t, tie],[wn*t*1.45, tie + 60],[wb*t*.94, H*.86],[wb*t, H + 14]], path = (a, b) => { const A = E(a), B = E(b), p = new Path2D(); p.moveTo(...A[0]); p.bezierCurveTo(...A[1], ...A[2], ...A[3]); p.bezierCurveTo(...A[4], ...A[5], ...A[6]); p.lineTo(...B[6]); p.bezierCurveTo(...B[5], ...B[4], ...B[3]); p.bezierCurveTo(...B[2], ...B[1], ...B[0]); p.closePath(); return p; };
-    g.save(); g.shadowColor = 'rgba(0,2,16,.85)'; g.shadowBlur = 20*DPR; g.shadowOffsetX = (sd ? -7 : 7)*DPR; g.fillStyle = '#0b1536'; g.fill(path(0, 1)); g.restore();
+    drape = path(0, 1); g.save(); g.shadowColor = 'rgba(0,2,16,.85)'; g.shadowBlur = 20*DPR; g.shadowOffsetX = (sd ? -7 : 7)*DPR; g.fillStyle = '#0b1536'; g.fill(path(0, 1)); g.restore();
     const f = Math.max(4, Math.round(wt/27)), sub = 9; let at = []; for (let i = 0, a = 0; i < f; i++){ const z = 1 + (r()-.5)*.5; at.push([a, z]); a += z; } const tot = at.reduce((s, v) => s + v[1], 0);
     at.forEach(([a, z], i) => { for (let j = 0; j < sub; j++){ const t0 = (a + z*j/sub)/tot, t1 = Math.min(1, (a + z*(j+1)/sub)/tot + .004), v = Math.pow(.5 - .5*Math.cos(TAU*((j+.5)/sub*.92 + .04)), 1.25), k = .82 + .18*Math.sin(i*2.3); g.fillStyle = `rgb(${Math.round(lerp(7,66,v)*k)},${Math.round(lerp(13,96,v)*k)},${Math.round(lerp(38,186,v)*k)})`; g.fill(path(t0, t1)); } });
     const vs = g.createLinearGradient(0, rod, 0, H); vs.addColorStop(0, 'rgba(2,5,22,.6)'); vs.addColorStop(.18, 'rgba(2,5,22,.08)'); vs.addColorStop((tie-rod)/(H-rod) - .03, 'rgba(2,5,22,.0)'); vs.addColorStop((tie-rod)/(H-rod) + .01, 'rgba(2,5,22,.42)'); vs.addColorStop((tie-rod)/(H-rod) + .14, 'rgba(2,5,22,.05)'); vs.addColorStop(1, 'rgba(2,5,22,.6)'); g.fillStyle = vs; g.fill(path(0, 1));
@@ -652,6 +652,7 @@ function paintRoom(){
     for (let k = 0; k < 2; k++){ g.strokeStyle = '#7a5a2a'; g.lineWidth = 4.2; g.beginPath(); g.moveTo(-4, tie - 9 + k*6); g.quadraticCurveTo(wn*.6, tie + 5 + k*6, wn + 2, tie + k*4); g.stroke(); g.strokeStyle = '#ecd096'; g.lineWidth = 2; g.stroke(); }
     const X = wn + 2, Y = tie + 6; g.strokeStyle = '#d7b571'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X, Y - 4); g.lineTo(X, Y + 12); g.stroke(); ball(X, Y + 14, 5, '#efd295', '#83602c'); for (let k = -5; k <= 5; k++){ g.strokeStyle = k % 2 ? '#e9cb8c' : '#a88243'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(X + k*.6, Y + 18); g.quadraticCurveTo(X + k*1.1, Y + 30, X + k*1.25, Y + 45 - Math.abs(k)*.5); g.stroke(); } g.fillStyle = '#c69f5c'; g.fillRect(X - 4.5, Y + 19, 9, 2.4);
     g.restore(); });
+  const la = fit($('#bulbA'), W, H, 1), lb = fit($('#bulbB'), W, H, 1), hid = X => lt2 => la.isPointInPath(drape, X, lt2); lt.forEach(([X,Y], i) => { if (!hid(X + 5)(Y) && !hid(W - X + 5)(Y) && !hid(X - 5)(Y) && !hid(W - X - 5)(Y)) spr(i % 2 ? la : lb, GLOW.bulb, X, Y, 15*q, 1); });
   const rg = g.createLinearGradient(0, rod - 7, 0, rod + 3); rg.addColorStop(0, '#8b6a36'); rg.addColorStop(.35, '#f8e6b8'); rg.addColorStop(1, '#7a5828'); g.save(); g.shadowColor = 'rgba(0,2,16,.7)'; g.shadowBlur = 8*DPR; g.shadowOffsetY = 4*DPR; g.fillStyle = rg; g.fillRect(0, rod - 7, W, 9); g.restore();
   for (let X = 9; X < wt - 4; X += 26) for (const Z of [X, W - X]){ g.strokeStyle = '#a58044'; g.lineWidth = 2.4; g.beginPath(); g.ellipse(Z, rod - 2, 3.4, 8, 0, 0, TAU); g.stroke(); g.strokeStyle = '#f5e0ae'; g.lineWidth = .9; g.stroke(); }
   // the sill
@@ -746,7 +747,7 @@ async function openWindow(){
 let csNext = 0, csDone = false, K = 10, ox = 0, oy = 0;
 const proj = s => [ox + (s.u - SCO.u0)*K, oy + (s.v - SCO.v0)*K];
 function layoutStars(){
-  $('#sky').setAttribute('viewBox', `0 0 ${W} ${H}`); const bw = SCO.u1 - SCO.u0, bh = SCO.v1 - SCO.v0, top = Math.max(H*(W > H ? .045 : .062), W > H ? 26 : 48); K = Math.min(W*.95/bw, H*(W > H ? .375 : H < 700 ? .39 : .425)/bh); ox = W/2 - bw*K/2; oy = top;
+  $('#sky').setAttribute('viewBox', `0 0 ${W} ${H}`); const bw = SCO.u1 - SCO.u0, bh = SCO.v1 - SCO.v0, top = Math.max(H*(W > H ? .045 : .062), W > H ? 26 : 48); K = Math.min(W*.95/bw, H*(W > H ? .375 : H < 700 ? .39 : .425)/bh, Math.max((TB.y - 172 - top)/bh, H*.33/bh)); ox = W/2 - bw*K/2; oy = top;
   STARS.forEach(s => { [s.x, s.y] = proj(s); if (s.el) s.el.setAttribute('transform', `translate(${s.x} ${s.y})`); if (s.ln) setLine(s); });
   $('#eng').innerHTML = `<g transform="translate(${ox - SCO.u0*K} ${oy - SCO.v0*K}) scale(${K})"><g class="m" stroke-width="${1.05/K}">${SCP.main.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</g><g class="f" stroke-width="${.6/K}">${SCP.fine.map(d => `<path pathLength="1" d="${d}"/>`).join('')}</g></g>`;
   const cx = W/2, cy = oy + bh*K*.5, R = Math.min(bh*K*.56, W*.49); let tk = ''; for (let i = 0; i < 120; i++){ const a = i/120*TAU, l = i % 10 ? 4 : 10; tk += `M${cx + Math.cos(a)*R} ${cy + Math.sin(a)*R}L${cx + Math.cos(a)*(R-l)} ${cy + Math.sin(a)*(R-l)}`; }
