@@ -1,6 +1,6 @@
 import urllib.parse,re
 R=lambda f:open(f,encoding='utf-8').read()
-js=R('art.js')+'\n'+R('main.js').replace('//@@AUDIO@@','/* ---------- sound ---------- */\n'+R('audio.js')).replace('//@@GLOBE@@',R('globe.js'))
+js=R('art.js')+'\n'+R('main.js').replace('//@@AUDIO@@','/* ---------- sound ---------- */\n'+R('audio.js')).replace('//@@GLOBE@@',R('globe.js')).replace('//@@LIFE@@',R('life.js')).replace('//@@TOWN@@',R('town.js'))
 body=R('body.html'); css=R('style.css')
 tc=lambda s:''.join(sorted(set(c for c in s if ord(c)>0x2000 and ord(c)<0x1F000)))
 card=js[js.index('const CARD'):js.index('const OG')]

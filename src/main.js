@@ -20,8 +20,15 @@ const CARD = {
     teach: '每個小朋友，都有自己的聲音',
     home: '湯還熱著，隨時可以進來坐',
     church: '鐘聲，是祝你平安的意思',
-    moon: '看到流星，記得許願'
+    moon: '看到流星，記得許願',
+    fox: '小狐狸一直躲在樹後面',
+    deer: '小鹿聽見歌聲，走過來看看',
+    owl: '貓頭鷹借煙囪取暖',
+    rabbit: '小兔子從雪堆裡鑽出來了',
+    cat: '小白貓在屋頂上看星星'
   },
+  greet: ['聖誕快樂！', '外面冷，進來暖一暖', '要不要來一杯熱可可？', '今晚的雪真漂亮', '記得多穿一件衣服', '我們在這裡等你呢'],
+  allFriends: '大家都到樹下了，聖誕快樂',
   allFound: '六個水晶球，都亮起來了'
 };
 /* ===================================================================== */
@@ -99,42 +106,16 @@ function paintTown(){
   const q = fit(gl, W, TOWN.h, 1); q.translate(0, -TOWN.top); q.globalCompositeOperation = 'lighter';
   OUT.pools.forEach(([x,y,a,b]) => { q.save(); q.translate(x, y); q.scale(1, b/a); spr(q, GLOW.warm, 0, 0, a*1.25, .5); q.restore(); }); OUT.lights.forEach(([x,y,a,s]) => spr(q, GLOW.warm, x, y, a*1.5, s*.62));
 }
-/* people in the snow: still most of the time, they hop, wave or twirl when touched */
-let fG = null, FTOP = 0; const ACT = {snow:-9, pink:-9, teach:-9};
-const folkY = u => Math.min(hF(W/2 + u*U) + 34*U, lowY(W/2 + u*U) - 5*U);
-function paintFolk(){
-  if (!fG) return; const g = fG, hair = '#4b323c'; g.save(); g.setTransform(1,0,0,1,0,0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.restore(); g.save(); g.translate(0, -FTOP);
-  const F = (u, d, h, o) => figure(g, W/2 + u*U, folkY(u) + d*U, h*U, o), hop = (k, n) => { const e = T - ACT[k] - n*.13; return e > 0 && e < 1.35 ? Math.abs(Math.sin(e*Math.PI/.45))*(1 - e/1.5)*7*U : 0; };
-  const es = T - ACT.snow, sx = W/2 - 122*U, sy = folkY(-122); g.save(); if (es > 0 && es < 2.4){ g.translate(sx, sy); g.rotate(Math.sin(es*13)*.16*Math.exp(-es*1.9)); g.translate(-sx, -sy - hop('snow', 0)*.6); } snowman(g, sx, sy, 27*U); g.restore();
-  F(-141, 2, 17, {coat:'#c9535a', hat:'#f2c46d', arms:[[-2.2,3.6],[3.4,6.6]], look:.4, lift:hop('snow', 1)}); F(-101, 3, 16, {coat:'#4f8fb0', hat:'#d8646a', arms:[[-3.3,6.2],[2.3,3.8]], look:-.4, scarf:'#f6e3b4', lift:hop('snow', 2)});
-  const ep = clamp((T - ACT.pink)/2.1, 0, 1), k = ep*ep*(3-2*ep); F(-80, 4, 17.5, {coat:'#e3a3b1', skirt:3.2, hair, bun:1, arms:[[-1.1,11.7],[1.1,11.7]], elbow:[[-2.9,9],[2.9,9]], legs:[[[0,3],[0,0]],[[.5,3],[2.2,2],[.35,1.5]]], boot:'#f0c3c6', lift:Math.sin(Math.PI*ep)*3.5*U, sx:Math.cos(k*TAU*3)});
-  const et = T - ACT.teach, wave = et > 0 && et < 2.4; F(100, 3, 28, {coat:'#5a79b8', skirt:2.6, head:1.18, hair, bun:1, bunx:.35, arms:[[-3.4,3.7], wave ? [2.9 + Math.sin(et*11)*.7, 9.3] : [3.4,3.7]], elbow:wave ? [[-2.4,5],[2.9,6.4]] : null, scarf:'#f3ead2', tail:1, look:-.2});
-  F(86, 4, 17, {coat:'#e0b25a', hat:'#5b86c4', arms:[[-2.4,4],[2.9,6.6]], look:.4, lift:hop('teach', 0)}); F(114, 4, 16.5, {coat:'#7fae95', hat:'#d8646a', arms:[[-3.1,6.7],[2.8,4.4]], look:-.4, lift:hop('teach', 1)}); F(125, 5, 15.5, {coat:'#c9535a', hat:'#f5f7fc', arms:[[-3,4.7],[2.2,3.6]], look:-.4, lift:hop('teach', 2)});
-  g.restore();
-}
-function layFolk(){ const c = $('#folkC'), h = 100*U; FTOP = H - 118*U; fG = fit(c, W, h); c.style.top = FTOP + 'px'; paintFolk(); }
+//@@LIFE@@
+
+//@@TOWN@@
 
 /* ---------- small secrets, all optional ---------- */
 let sayT;
 function say(k, x, y){ const e = $('#say'); clearTimeout(sayT); e.textContent = CARD.secrets[k] || k; e.style.left = '0px'; e.classList.remove('on'); const w = e.offsetWidth; e.style.left = clamp(x - w/2, 10, W - w - 10) + 'px'; e.style.top = Math.max(8, y - e.offsetHeight - 12) + 'px'; void e.offsetWidth; e.classList.add('on'); sayT = setTimeout(() => e.classList.remove('on'), 3400); }
-const spots = () => { const V = u => W/2 + u*U, L = [
-  {k:'snow', x:V(-126), y:folkY(-122) - 14*U, r:22*U}, {k:'pink', x:V(-80), y:folkY(-80) - 9*U, r:15*U}, {k:'teach', x:V(104), y:folkY(100) - 15*U, r:26*U},
-  {k:'homeL', x:V(-126), y:hF(V(-124)) - 30*U, r:34*U}, {k:'homeR', x:V(130), y:hF(V(126)) - 32*U, r:34*U}, {k:'church', x:V(201), y:hB(V(212)) - 34*U, r:34*U}, {k:'tree', x:W/2, y:TB.y + TB.h*.42, r:52*U}, {k:'moon', x:MOON.x, y:MOON.y, r:MOON.r + 12}]; return L.filter(s => s.x > 16 && s.x < W - 16); };
-function touchSecret(k){
-  const s = spots().find(q => q.k === k), notes = (a, g = .13) => chimeUp(a, g); if (!s) return; buzz(8);
-  if (k === 'snow'){ ACT.snow = T; burst(s.x, s.y - 14*U, 16, .35); notes([329.63, 293.66, 392]); }
-  if (k === 'pink'){ ACT.pink = T; burst(s.x, s.y - 8*U, 14, .3, true); notes([523.25, 659.25, 783.99, 880, 1046.5], .15); }
-  if (k === 'teach'){ ACT.teach = T; notes([261.63, 329.63, 392, 523.25], .13); }
-  if (k === 'homeL' || k === 'homeR'){ const hx = W/2 + (k === 'homeL' ? -124 : 126)*U, near2 = OUT.smoke.reduce((p, q) => Math.abs(q[0] - hx) < Math.abs(p[0] - hx) && q[1] > hF(W/2) - 110*U ? q : p, [1e9, 0, 0]); FLASH.push({x:s.x, y:s.y + 10*U, r:92*U, t:0}); notes(k === 'homeL' ? [392, 493.88, 587.33] : [349.23, 440, 523.25]); if (near2[0] < 1e8) for (let i = 0; i < 4; i++) setTimeout(() => puffs.push({x:near2[0], y:near2[1], t:0, k:near2[2], h:1}), i*420); }
-  if (k === 'church'){ [0, 900, 1800].forEach(d => setTimeout(() => { FLASH.push({x:W/2 + 201*U, y:hB(W/2 + 212*U) - 40*U, r:80*U, t:0}); if (soundOn && actx) bell(bus, 220, actx.currentTime + .01, .3); }, d)); }
-  if (k === 'tree'){ const t = $('#lights'); t.classList.remove('dance'); void t.offsetWidth; t.classList.add('dance'); for (let i = 0; i < 9; i++) setTimeout(() => burst(W/2 + rnd(-1,1)*TB.w*.36*(1 - i/11), TB.y + TB.h*(.12 + i*.085), 6, .22, true), i*110); notes([783.99, 659.25, 587.33, 523.25, 440, 392], .11); }
-  if (k === 'moon'){ lastSh = -9e9; meteors(); }
-  
-}
-setInterval(() => { if (scene !== 'window' && !document.hidden && (!card.classList.contains('show') || card.classList.contains('away'))) ACT[Math.random() < .5 ? 'pink' : Math.random() < .5 ? 'teach' : 'snow'] = T; }, 5200);
 addEventListener('pointerdown', e => { TAP = [e.clientX, e.clientY]; }, true); let TAP = [0, 0];
 addEventListener('pointerup', e => { const [x, y] = TAP; if (Math.hypot(e.clientX - x, e.clientY - y) > 9 || e.target.closest('button,.slip,#gift,#book')) return;
-  if (scene === 'window'){ if (fogReady && !windowOpened) twirl(x, y); return; } if (touring || card.classList.contains('show') || scene === 'lake') return; const s = spots().filter(q => q.k !== 'tree' && q.k !== 'moon').find(q => Math.hypot(q.x - x, q.y - y) < Math.max(q.r, 20)); if (s) touchSecret(s.k); }, true);
+  if (scene === 'window'){ if (fogReady && !windowOpened) twirl(x, y); return; } if (gl || scene === 'lake' || (card.classList.contains('show') && !touring)) return; if (e.target.closest('#hint,.bar,#pals')) return; townTap(x, y); }, true);
 
 let treeModel = null;
 function paintTreeAll(){
@@ -269,7 +250,7 @@ async function writeHello(quick){
 const ICO = {
   wipe:'<path d="M3 9c4-5 7 4 11-1s6 1 9-2"/><path d="M3 18c4-5 7 4 11-1s6 1 9-2"/>', stars:'<path d="M4 20 11 13 15 16 22 5"/><circle cx="4" cy="20" r="2"/><circle cx="11" cy="13" r="2"/><circle cx="15" cy="16" r="1.500"/><circle cx="22" cy="5" r="2"/>',
   tree:'<path d="M13 3 6 13h3.500L4 21h18l-5.500-8H20z"/><path d="M13 21v3"/>', bow:'<path d="M13 12C8 5 2 6 3 11s7 4 10 1Zm0 0c5-7 11-6 10-1s-7 4-10 1Z"/><path d="M12 13 7 22M14 13l5 9"/>', up:'<path d="M13 21V5M7 11l6-6 6 6"/>',
-  globe:'<circle cx="13" cy="11" r="8.500"/><path d="M7.500 19h11l1.500 4H6z"/><path d="M13 7v7M10 9l6 3.500M16 9l-6 3.500"/>', card:'<path d="M5 4h14v18H5z"/><path d="M5 4 14 7v18l-9-3"/>', hand:'<path d="M4 13h18M8 8l-4 5 4 5M18 8l4 5-4 5"/>', star:'<path d="M13 3l2.600 7.400L23 13l-7.400 2.600L13 23l-2.600-7.400L3 13l7.400-2.600z"/>'
+  tapI:'<path d="M10 12V5.500a2 2 0 0 1 4 0V11l5.500 1.300c1.200.3 2 1.300 1.800 2.500l-.8 5.200c-.2 1.500-1.300 2.500-2.800 2.500H12c-.8 0-1.500-.3-2-.9L5 16.500c-1.300-1.600.8-3.500 2.300-2.200L10 16.500Z"/>', globe:'<circle cx="13" cy="11" r="8.500"/><path d="M7.500 19h11l1.500 4H6z"/><path d="M13 7v7M10 9l6 3.500M16 9l-6 3.500"/>', card:'<path d="M5 4h14v18H5z"/><path d="M5 4 14 7v18l-9-3"/>', hand:'<path d="M4 13h18M8 8l-4 5 4 5M18 8l4 5-4 5"/>', star:'<path d="M13 3l2.600 7.400L23 13l-7.400 2.600L13 23l-2.600-7.400L3 13l7.400-2.600z"/>'
 };
 let hintT; const showHint = (t, d = 0, ico = 'star') => { clearTimeout(hintT); $('#hint').classList.add('off'); hintT = setTimeout(() => { $('#hintText').textContent = t; $('#hintIco').innerHTML = ICO[ico]; $('#hint').classList.remove('off'); }, d + 380); };
 const hideHint = () => { clearTimeout(hintT); $('#hint').classList.add('off'); };
@@ -352,7 +333,7 @@ function paintLake(){
   for (const s of [-1, 1]){ const X = v => s < 0 ? v*U : W - v*U, B = H + LC(); const k = g.createLinearGradient(0, B - 60*U, 0, B); k.addColorStop(0, '#ffffff'); k.addColorStop(1, '#c6d7f1'); if (W > 560){ pine(g, X(30), B - 14*U, 120*U, r, {dark:'#0d2146', mid:'#1f3d70'}); pine(g, X(82), B - 4*U, 78*U, r, {dark:'#0d2146', mid:'#1f3d70'}); } g.fillStyle = k; g.beginPath(); g.moveTo(X(-10), B + 40*U); g.lineTo(X(-10), B - (W > 560 ? 46 : 30)*U); g.quadraticCurveTo(X(46), B - 44*U, X(W > 560 ? 150 : 84), B - 4*U); g.quadraticCurveTo(X(W > 560 ? 190 : 104), B + 8*U, X(W > 560 ? 220 : 120), B + 40*U); g.fill(); }
 }
 function lakeBox(){ const w = Math.min(W - 40, 680), y0 = H - LC() + 48*U, y1 = H - 58*U; return {x:(W - w)/2, y:y0, w, h:y1 - y0}; }
-const lakeScale = y => lerp(.78, 1.2, clamp((y - (H - LC()))/LC(), 0, 1))*clamp(Math.min(W, H*.8)/430, .86, 1.3);
+const lakeScale = y => lerp(.78, 1.2, clamp((y - (H - LC()))/LC(), 0, 1))*clamp(Math.min(W, H*.8)/430, .86, 1.3)*1.24;
 function lakeLayout(){ const L = lake; L.b = lakeBox(); L.g = fit($('#ice'), W, H, Math.min(DPR, 2)); [L.mk, L.mg] = off(W, H, 1); L.mg.lineCap = 'round'; L.kids.forEach((k, i) => { if (k.n < 0){ k.x = L.b.x + SEAT[i][0]*L.b.w; k.y = L.b.y + SEAT[i][1]*L.b.h; } }); if (L.x === undefined){ L.x = L.tx = L.b.x + L.b.w*.5; L.y = L.ty = L.b.y + L.b.h*.5; } L.x = clamp(L.x, 20, W - 20); L.path = []; }
 function lakeStep(){ return new Promise(async res => {
   paintLake(); lake = {t:0, still:0, n:0, a:.6, spin:0, phase:'wait', kids:KIDS.map(o => ({o, n:-1, x:0, y:0, hop:0})), res}; lakeLayout(); $('#skyHit').style.display = 'none'; puffs = [];
@@ -361,7 +342,7 @@ function lakeStep(){ return new Promise(async res => {
 (() => { const c = $('#ice'); let down = false; const go = e => { const L = lake; if (!L || L.phase !== 'play') return; L.tx = clamp(e.clientX, 14, W - 14); L.ty = clamp(e.clientY + 26, H - LC() + 26*U, H - 24*U); L.still = 0; L.auto = false; };
   c.addEventListener('pointerdown', e => { if (!lake || lake.phase !== 'play') return; down = true; c.setPointerCapture(e.pointerId); hideHint(); touchOff(); go(e); }); c.addEventListener('pointermove', e => { if (down) go(e); }); const up = () => { down = false; }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); })();
 async function lakeRing(){
-  const L = lake; L.phase = 'ring'; L.rt = 0; L.from = L.kids.map(k => [k.x, k.y]); L.fx = L.x; L.fy = L.y; L.cx = W/2; L.cy = L.b.y + L.b.h*.52; chimeUp([392, 523.25, 659.25, 783.99, 1046.5], .16); buzz(20); await sleep(1300); say('ring', W/2, L.cy - Math.min(L.b.w*.36, 170)*.42 - 96*lakeScale(L.cy)); [523.25,587.33,659.25,523.25,659.25,783.99,659.25,1046.5].forEach((f, i) => setTimeout(() => chime(f, .13), i*420));
+  const L = lake; L.phase = 'ring'; L.rt = 0; L.from = L.kids.map(k => [k.x, k.y]); L.fx = L.x; L.fy = L.y; L.cx = W/2; L.cy = L.b.y + L.b.h*.52; chimeUp([392, 523.25, 659.25, 783.99, 1046.5], .16); buzz(20); await sleep(1300); say('ring', W/2, L.cy - Math.min(L.b.w*.4, 214)*.42 - 96*lakeScale(L.cy)); [523.25,587.33,659.25,523.25,659.25,783.99,659.25,1046.5].forEach((f, i) => setTimeout(() => chime(f, .13), i*420));
   await sleep(4300); L.phase = 'end'; for (let i = 0; i < 12; i++){ const q = i/12*TAU; setTimeout(() => burst(L.cx + Math.cos(q)*L.R, L.cy + Math.sin(q)*L.R*.42, 8, .45, i % 2 === 0), i*45); } chimeUp([523.25, 659.25, 783.99, 1046.5], .09); await sleep(900);
   $('#say').classList.remove('on'); $('#ice').classList.remove('on'); document.body.classList.add('fly'); $('#sky').classList.remove('up'); setCam(0); whoosh(1.5); await sleep(2700); document.body.classList.remove('fly'); const done = L.res; lake = null; for (const s of ['#ice','#lakeC']) $(s).width = $(s).height = 1; scene = 'stars'; done(); }
 function stepLake(dt){
@@ -373,7 +354,7 @@ function stepLake(dt){
     const lp = L.path[L.path.length-1]; if (!lp || Math.hypot(lp[0] - L.x, lp[1] - L.y) > 4){ L.path.push([L.x, L.y, L.t]); if (L.path.length > 900) L.path.shift(); L.mg.strokeStyle = 'rgba(244,250,255,.5)'; L.mg.lineWidth = 1.3; if (lp){ L.mg.beginPath(); L.mg.moveTo(lp[0], lp[1]); L.mg.lineTo(L.x, L.y); L.mg.stroke(); if (Math.random() < .5) parts.push({x:L.x + rnd(-4,4), y:L.y + rnd(-2,3), vx:-L.vx*.08 + rnd(-14,14), vy:rnd(-26,-6), t:0, m:rnd(.4,.9), s:rnd(1.2,2.8), r:0, w:3, c:COLS[Math.random()*4|0], st:Math.random() < .5}); } }
     for (const k of L.kids) if (k.n < 0 && Math.hypot(k.x - L.x, (k.y - L.y)*1.3) < 40*lakeScale(k.y)){ k.n = L.n++; k.jt = L.t; L.spin += TAU; burst(k.x, k.y - 30, 18, .45, true); chime(NOTE6[k.n], .2); buzz(12); if (L.n === L.kids.length) setTimeout(lakeRing, 700); }
     let back = 0, pi = L.path.length - 1; const line = L.kids.filter(k => k.n >= 0).sort((p, q) => p.n - q.n); let need = 0, cur = [L.x, L.y]; for (const k of line){ need += 37*lakeScale(k.y); while (pi >= 0 && back < need){ const p = L.path[pi]; back += Math.hypot(cur[0] - p[0], cur[1] - p[1]); cur = p; pi--; } const f = 1 - Math.pow(.0025, dt), nx = lerp(k.x, cur[0], f), ny = lerp(k.y, cur[1], f); k.mv = Math.hypot(nx - k.x, ny - k.y)/Math.max(dt, .001); k.x = nx; k.y = ny; }
-  } else if (L.phase !== 'wait'){ L.rt += dt; L.R = Math.min(L.b.w*.36, 170); const k0 = clamp(L.rt/1.2, 0, 1), k1 = k0*k0*(3-2*k0), w = L.rt*.85; L.x = lerp(L.fx, L.cx, k1); L.y = lerp(L.fy, L.cy, k1); L.a += dt*(2 + 3.4*k1); L.kids.forEach((k, i) => { const q = k.n/L.kids.length*TAU + w; k.x = lerp(L.from[i][0], L.cx + Math.cos(q)*L.R, k1); k.y = lerp(L.from[i][1], L.cy + Math.sin(q)*L.R*.42, k1); k.mv = 60; }); }
+  } else if (L.phase !== 'wait'){ L.rt += dt; L.R = Math.min(L.b.w*.4, 214); const k0 = clamp(L.rt/1.2, 0, 1), k1 = k0*k0*(3-2*k0), w = L.rt*.85; L.x = lerp(L.fx, L.cx, k1); L.y = lerp(L.fy, L.cy, k1); L.a += dt*(2 + 3.4*k1); L.kids.forEach((k, i) => { const q = k.n/L.kids.length*TAU + w; k.x = lerp(L.from[i][0], L.cx + Math.cos(q)*L.R, k1); k.y = lerp(L.from[i][1], L.cy + Math.sin(q)*L.R*.42, k1); k.mv = 60; }); }
   g.globalAlpha = L.phase === 'play' ? 1 : Math.max(0, 1 - (L.rt || 0)*.5); g.drawImage(L.mk, 0, 0, W, H); g.globalAlpha = 1;
   if (L.phase === 'play' || L.phase === 'ring'){ g.globalCompositeOperation = 'lighter'; const n = L.path.length; for (let i = Math.max(0, n - 70); i < n; i += 2){ const p = L.path[i], q = clamp(1 - (L.t - p[2])/2.2, 0, 1); if (q > 0) spr(g, GLOW.ice, p[0], p[1], 11*q + 3, .5*q); } g.globalCompositeOperation = 'source-over'; }
   if (L.rt){ const q = clamp((L.rt - .7)/2.4, 0, 1)*(L.phase === 'end' ? .9 : 1); if (q > 0){ g.save(); g.translate(L.cx, L.cy); g.scale(1, .42); g.globalCompositeOperation = 'lighter'; spr(g, GLOW.warm, 0, 0, L.R*1.7*q, .5*q); g.globalAlpha = .3*q; g.strokeStyle = '#ffdf9e'; snowflake(g, 0, 0, L.R*1.42*q, 9, L.rt*.12); g.globalAlpha = .95*q; g.strokeStyle = '#fff6dc'; snowflake(g, 0, 0, L.R*1.42*q, 2.2, L.rt*.12); g.restore(); } }
@@ -500,7 +481,7 @@ $('#bLaunch').onclick = () => {
 };
 
 /* ---------- snow, sparks, comets ---------- */
-let FLASH = [], folkLive = false, flakes = [], parts = [], comets = [], puffs = [], snowBoost = 0, xN, xF, fxDirty = false; const FD = Math.min(DPR, 1.5);
+let FLASH = [], flakes = [], parts = [], comets = [], puffs = [], snowBoost = 0, xN, xF, fxDirty = false; const FD = Math.min(DPR, 1.5);
 const COLS = ['#ffffff','#dcefff','#b4dcff','#c9d9ff'], WARM = ['#fff6df','#ffe2ac','#ffc67c','#ffffff'];
 const newFlake = any => { const d = Math.random(), r = d < .62 ? rnd(.6,1.7) : d < .94 ? rnd(1.7,3.2) : rnd(3.2,6.4); return {x: Math.random()*W, y: any ? Math.random()*H : rnd(-50,-10), r, v: 16 + r*9 + rnd(0,10), sw: rnd(.4,1.5), p: rnd(0,TAU), a: r > 3.2 ? .34 : rnd(.5,.92)}; };
 function burst(x, y, n = 30, pw = 1, warm = false){ for (let i = 0; i < n; i++){ const a = Math.random()*TAU, v = (70 + Math.random()*250)*pw, c = warm ? WARM : COLS; parts.push({x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, t: 0, m: .8 + Math.random()*1.1, s: 1.8 + Math.random()*4, r: Math.random()*6.28, w: (Math.random()-.5)*6, c: c[Math.random()*4|0], st: Math.random() < .6}); } }
@@ -510,7 +491,7 @@ function frame(now){
   xN.clearRect(0, 0, W, H);
   if (OUT){ if (Math.random() < dt*2.6 && !document.body.classList.contains('fly')){ const s = OUT.smoke[Math.random()*OUT.smoke.length|0]; if (s && s[0] > -20 && s[0] < W + 20) puffs.push({x:s[0], y:s[1], t:0, k:s[2]}); } for (let i = puffs.length - 1; i >= 0; i--){ const p = puffs[i]; p.t += dt/5.5; if (p.t > 1){ puffs.splice(i, 1); continue; } if (p.h){ xN.globalAlpha = .9*Math.min(1, p.t*6)*(1 - p.t); xN.fillStyle = '#ffd9d6'; heart(xN, p.x + p.t*p.k*.2 + Math.sin(p.t*8)*p.k*.06, p.y + camY - p.t*p.k*1.05, p.k*(.05 + p.t*.07)); xN.globalAlpha = 1; continue; } spr(xN, GLOW.mist, p.x + p.t*p.k*.24 + Math.sin(p.t*7 + p.k)*p.k*.05, p.y + camY - p.t*p.k*.95, p.k*(.09 + p.t*.3), .62*Math.sin(Math.PI*Math.min(1, p.t*1.3 + .1))*(1 - p.t*.5)); } }
   for (let i = FLASH.length - 1; i >= 0; i--){ const f = FLASH[i]; f.t += dt/1.5; if (f.t > 1){ FLASH.splice(i, 1); continue; } spr(xN, GLOW.warm, f.x, f.y + camY, f.r*(.8 + f.t*.4), .85*Math.abs(Math.sin(f.t*Math.PI*2))*(1 - f.t*.4)); }
-  { const on = T - Math.max(ACT.snow, ACT.pink, ACT.teach) < 2.6; if (on || folkLive) paintFolk(); folkLive = on; }
+  if (!gl && !document.hidden && (scene !== 'window' || windowOpened) && (folkT += dt) > (card.classList.contains('show') && !touring ? .1 : lake ? .045 : .03)){ folkT = 0; paintFolk(); } stepTown(dt, xN);
   for (let i = crowd.length - 1; i >= 0; i--){ const l = crowd[i]; l.t += dt; if (l.t < 0) continue; l.y -= l.v*dt; l.x += Math.sin(l.t*.6 + l.p)*5*dt + wind*.12*dt; if (l.y < -60){ crowd.splice(i, 1); continue; } const a = Math.min(1, l.t*.9), w = 48*l.s, h = 64*l.s; spr(xN, GLOW.warm, l.x, l.y, w*1.5, a*.62); xN.globalAlpha = a; xN.drawImage(lanS, l.x - w/2, l.y - h/2, w, h); xN.globalAlpha = 1; }
   for (const f of flakes){ f.y += f.v*dt*(1 + snowBoost); f.x += (Math.sin(T*f.sw + f.p)*f.r*6 + wind*(f.r/3))*dt; if (f.y > H + 12) Object.assign(f, newFlake(false)); if (f.x > W + 12) f.x = -10; else if (f.x < -12) f.x = W + 10; spr(xN, GLOW.soft, f.x, f.y, f.r*1.5, f.a); }
   if (dG && !document.hidden && document.body.classList.contains('awake')){ dAng += dt*((soundOn ? .62 : .16) + dSpin); dSpin *= Math.pow(.3, dt); if (dSpin < .02) dSpin = 0; paintDancer(dG, dAng); }
@@ -518,7 +499,7 @@ function frame(now){
   if (drips.length) stepDrips(dt);
   for (let i = comets.length - 1; i >= 0; i--){ const c = comets[i]; c.t += dt/c.dur; const t = Math.min(1, c.t), k = t*t*(3-2*t); c.px = (1-k)*(1-k)*c.x0 + 2*(1-k)*k*c.cx + k*k*c.x1; c.py = (1-k)*(1-k)*c.y0 + 2*(1-k)*k*c.cy + k*k*c.y1; for (let j = 0; j < 4; j++) parts.push({x: c.px + rnd(-3,3), y: c.py + rnd(-3,3), vx: rnd(-18,18), vy: rnd(-18,18), t: 0, m: rnd(.4,1), s: rnd(1.4,3.4), r: 0, w: 4, c: (c.warm ? WARM : COLS)[Math.random()*4|0], st: Math.random() < .4}); if (t >= 1){ comets.splice(i, 1); c.end && c.end(); } }
   if (parts.length || comets.length || fxDirty){ xF.clearRect(0, 0, W, H); fxDirty = parts.length > 0; xF.globalCompositeOperation = 'lighter';
-    for (let i = parts.length - 1; i >= 0; i--){ const p = parts[i]; p.t += dt; if (p.t > p.m){ parts.splice(i, 1); continue; } const q = Math.pow(.25, dt); p.vx *= q; p.vy = p.vy*q + 55*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.r += p.w*dt; const k = 1 - p.t/p.m; xF.globalAlpha = Math.min(1, k*1.6)*(.72 + .28*Math.sin(p.t*26)); xF.fillStyle = p.c; if (p.st){ xF.save(); xF.translate(p.x, p.y); xF.rotate(p.r); spark4(xF, 0, 0, p.s*(.6 + .4*k)); xF.restore(); } else { xF.beginPath(); xF.arc(p.x, p.y, p.s*.4, 0, TAU); xF.fill(); } }
+    for (let i = parts.length - 1; i >= 0; i--){ const p = parts[i]; p.t += dt; if (p.t > p.m){ parts.splice(i, 1); continue; } const q = Math.pow(.25, dt); p.vx *= q; p.vy = p.vy*q + 55*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.r += p.w*dt; const k = 1 - p.t/p.m; if (p.fw && k > .3){ xF.globalAlpha = k*.55; xF.strokeStyle = p.c; xF.lineWidth = p.s*.22; xF.beginPath(); xF.moveTo(p.x, p.y); xF.lineTo(p.x - p.vx*.075, p.y - p.vy*.075); xF.stroke(); } xF.globalAlpha = Math.min(1, k*1.6)*(.72 + .28*Math.sin(p.t*26)); xF.fillStyle = p.c; if (p.st){ xF.save(); xF.translate(p.x, p.y); xF.rotate(p.r); spark4(xF, 0, 0, p.s*(.6 + .4*k)); xF.restore(); } else { xF.beginPath(); xF.arc(p.x, p.y, p.s*.4, 0, TAU); xF.fill(); } }
     for (const c of comets) if (c.px !== undefined) spr(xF, c.warm ? GLOW.bulb : GLOW.star, c.px, c.py, 34, 1); xF.globalAlpha = 1; xF.globalCompositeOperation = 'source-over'; }
   requestAnimationFrame(frame);
 }
@@ -532,8 +513,8 @@ function layout(first){
   W = innerWidth; H = innerHeight; U = clamp(H/844, .74, 1.25); if (W < 350) U *= .92;
   xN = fit($('#snow'), W, H, 1); xF = fit($('#fx'), W, H, FD); const n = Math.round(clamp(W*H/4600, 60, 170)); while (flakes.length < n) flakes.push(newFlake(true)); flakes.length = n;
   paintSky(); paintFar(); paintTown(); paintTreeAll(); layFolk(); layoutWindow();
-  if (scene === 'window' && !windowOpened){ setCam(WR.y + WR.h*.62 - (TB.y + TB.h*.06), 44*U); paintRoom(); paintFog(); const I = $('#intro'), y = WR.y, h = WR.h; I.children[0].style.top = y + h*.27 + 'px'; I.children[1].style.top = y + h*.27 + clamp(W*.2, 68, 118) + 18 + 'px'; I.children[2].style.top = y + h + 58 + 'px'; I.children[3].style.top = y + h + 94 + 'px'; if (!first && fogReady) writeHello(true); } else if (lake && lake.phase !== 'end'){ paintLake(); lakeLayout(); setCam(-LC()); } else setCam(0);
-  if (scene !== 'window') layoutStars(); layoutCard(); if (touring) layoutTour(); if (gl) sizeGlobe();
+  if (scene === 'window' && !windowOpened){ setCam(WR.y + WR.h*.62 - (TB.y + TB.h*.06), 44*U); paintRoom(); paintFog(); const I = $('#intro'), y = WR.y, h = WR.h; I.children[0].style.top = y + h*.27 + 'px'; I.children[1].style.top = y + h*.27 + clamp(W*.2, 68, 118) + 18 + 'px'; I.children[2].style.top = y + h + 58 + 'px'; I.children[3].style.top = y + h + 94 + 'px'; if (!first && fogReady) writeHello(true); } else if (lake && lake.phase !== 'end'){ paintLake(); lakeLayout(); setCam(-LC()); } else setCam(touring ? TCAM() : 0);
+  if (scene !== 'window') layoutStars(); layoutCard(); TM.ready = false; if (touring){ layoutTour(); setTime(TM.n); } if (gl) sizeGlobe();
 }
 (function init(){
   const t0 = performance.now();

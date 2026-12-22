@@ -24,9 +24,15 @@ canvas{display:block}
 @keyframes aurB{from{transform:translate3d(6%,2%,0) scaleY(1.05);opacity:.55}to{transform:translate3d(-8%,0,0) scaleY(.8);opacity:.3}}
 #farC,#near{will-change:transform}
 .fly #farC,.fly #near{transition:transform 2.6s cubic-bezier(.62,0,.2,1)}
+#skyD,#skyK{opacity:0;transition:opacity 2.6s ease;pointer-events:none}#sun{border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#fffdf2 0 13%,#ffeeb4 15%,rgba(255,222,140,.62) 21%,rgba(255,206,120,.2) 42%,rgba(255,200,120,0) 68%);transition:transform 3s cubic-bezier(.3,.6,.3,1),opacity 1.6s ease}
+.t-day #skyD,.t-dusk #skyD,.t-dusk #skyK,.t-day #sun,.t-dusk #sun{opacity:1}.t-dusk #sun{filter:sepia(.3) saturate(1.9) hue-rotate(-18deg)}
+#farC,#townC,#treeC,#folkC,#hideC,#glowC{transition:filter 2.6s ease,opacity 2.6s ease}.fly #farC{transition:transform 2.6s cubic-bezier(.62,0,.2,1),filter 2.6s ease}
+.t-day #farC{filter:brightness(1.42) saturate(.62)}.t-day #townC{filter:brightness(1.2) saturate(.82)}.t-day #treeC{filter:brightness(1.25)}.t-day #glowC{opacity:.18;animation:none}
+.t-dusk #farC{filter:hue-rotate(44deg) saturate(1.1) brightness(1.1)}.t-dusk #townC{filter:hue-rotate(26deg) saturate(1.05) brightness(1.05)}
+#tree.shake{animation:shake .75s ease-out}@keyframes shake{0%,100%{transform:none}15%{transform:rotate(1.7deg)}32%{transform:rotate(-1.500deg)}50%{transform:rotate(1deg)}68%{transform:rotate(-.7deg)}84%{transform:rotate(.3deg)}}
 #glowC{animation:hearth 5s ease-in-out infinite}
 @keyframes hearth{0%,100%{opacity:1}30%{opacity:.86}46%{opacity:.97}70%{opacity:.82}}
-#tree{position:absolute}
+#tree{position:absolute;transform-origin:50% 100%}
 #tree canvas{position:absolute;left:0;top:0}
 #lights{position:absolute;inset:0;-webkit-clip-path:inset(100% -20% 0 -20%);clip-path:inset(100% -20% 0 -20%)}
 #tree.lit #lights{-webkit-clip-path:inset(-20% -20% -10% -20%);clip-path:inset(-20% -20% -10% -20%);transition:-webkit-clip-path 1.9s linear,clip-path 1.9s linear}
@@ -240,7 +246,12 @@ button:active{transform:scale(.97)}
 #tour{position:fixed;inset:0;z-index:13;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
 #tour.on{opacity:1;visibility:visible}#tour.on.dimmed{opacity:0;visibility:hidden;transition-duration:.5s}
 #tour .bar{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 13px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
-#tour .bar button{pointer-events:auto}#tour .bar .gold{margin-top:6px;padding:11px 26px}
+#tour .bar button{pointer-events:auto}#tour .bar .quiet{padding:6px 15px;border-radius:18px;text-decoration:none;color:#fff6e4;background:rgba(9,16,40,.62)}#tour .bar .gold{margin-top:6px;padding:11px 26px}
+#pals{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);display:flex;align-items:center;gap:1px;padding:3px 10px 3px 16px;border-radius:26px;white-space:nowrap;color:#fff6e4;font-size:15px;font-weight:600;letter-spacing:.06em;background:rgba(9,16,40,.88);box-shadow:0 0 0 1px rgba(233,201,141,.55)}
+#pals{transition:opacity .35s ease}.hinting #pals{opacity:0;pointer-events:none}#tour #bTime{position:absolute;right:calc(env(safe-area-inset-right) + 11px);top:calc(env(safe-area-inset-top) + 66px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(9,16,40,.72);box-shadow:0 0 0 1px rgba(233,201,141,.6)}#bTime svg{width:25px;height:25px;stroke:#ffe3a8;fill:none;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+#pals span{margin-right:6px}#pals button{width:37px;height:44px;display:grid;place-items:center}
+#spots{position:absolute;inset:0;pointer-events:none}#spots .orb{pointer-events:auto}
+.toured .town:after{display:none}.toured .deep{position:relative}.toured .deep:after{content:"";position:absolute;inset:-1px;border-radius:32px;box-shadow:0 0 0 2px rgba(255,214,146,.95),0 0 26px 7px rgba(255,176,104,.75);animation:call 2.2s ease-in-out infinite;pointer-events:none}
 #tally{padding:9px 20px;border-radius:24px;font-size:16px;font-weight:600;letter-spacing:.06em;color:#fff6e4;background:rgba(9,16,40,.86);box-shadow:0 0 0 1px rgba(233,201,141,.55)}
 body.touring #sky{opacity:.07!important}
 .orb{position:absolute;display:flex;flex-direction:column;align-items:center;animation:bob 5.4s var(--d) ease-in-out infinite}
