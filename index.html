@@ -711,7 +711,7 @@ async function writeHello(quick){
   ms.font = `${sz}px "Pinyon Script","Snell Roundhand",cursive`; sz *= Math.min(1, w*.84/ms.measureText(solo ? 'Hi, ' + CARD.name : CARD.name).width);
   const L = solo ? [['Hi, ' + CARD.name, w*.5, mid]] : [['Hi,', w*.3, mid - sz*.42], [CARD.name, w*.53, mid + sz*.52]];
   for (const [txt, tx, tyy] of L){
-    const [oc, o] = off(w, h); o.font = `${sz}px "Pinyon Script","Snell Roundhand",cursive`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round'; o.lineWidth = Math.max(2.4, sz*.034); o.strokeText(txt, tx, tyy); o.fillText(txt, tx, tyy);
+    const [oc, o] = off(w, h); o.font = `${sz}px "Pinyon Script","Snell Roundhand",cursive`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round'; o.lineWidth = quick ? Math.max(2, sz*.03) : Math.max(.7, sz*.009); o.strokeText(txt, tx, tyy); o.fillText(txt, tx, tyy);
     const tw = o.measureText(txt).width, x0 = tx - tw/2 - sz*.3, x1 = tx + tw/2 + sz*.35, R = sz*.72, [tc, t] = off(R*2, R*2), all = () => { xG.globalCompositeOperation = 'destination-out'; xG.drawImage(oc, x, y, w, h); };
     if (quick){ all(); continue; }
     let px = x0; const speed = (x1 - x0)/(txt.length < 4 ? 850 : 2100); let lastT = performance.now();
