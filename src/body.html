@@ -3,8 +3,9 @@
   <canvas id="skyD"></canvas><canvas id="skyK"></canvas><div id="sun"></div>
   <canvas id="farC"></canvas>
   <div id="near"><canvas id="townC"></canvas><canvas id="glowC"></canvas><canvas id="hideC"></canvas>
-    <div id="tree"><canvas id="halo"></canvas><canvas id="treeC"></canvas><div id="lights"><canvas id="lt1"></canvas><canvas id="lt2"></canvas></div><canvas id="topper"></canvas></div><canvas id="folkC"></canvas><canvas id="lakeC"></canvas></div>
+    <div id="tree"><canvas id="halo"></canvas><canvas id="treeC"></canvas><div id="lights"><canvas id="lt1"></canvas><canvas id="lt2"></canvas></div><canvas id="orn"></canvas><canvas id="topper"></canvas></div><canvas id="folkC"></canvas><canvas id="lakeC"></canvas></div>
 </div>
+<canvas id="railC" class="lay"></canvas>
 <canvas id="snow" class="lay"></canvas>
 <canvas id="fog" class="lay"></canvas>
 <svg id="sky" aria-hidden="true"><g id="cs"><g id="ring"></g><g id="eng" class="eng"></g><g id="csLines"></g><line id="guide" class="guide" style="display:none"/><g id="csStars"></g>
@@ -48,13 +49,18 @@
 </div></section>
 <div id="acts"><div class="main"><button class="town" id="bTour"><svg viewBox="0 0 24 26"><circle cx="12" cy="10.500" r="9" fill="#2c4a92" stroke="#ffe9b8" stroke-width="1.400"/><path d="M12 5 8 11h2l-3 4.200h10L14 11h2z" fill="#eaf3ff"/><path d="M5.500 18.500h13l1.700 5H3.800z" fill="#e9c98d"/></svg>逛逛小鎮</button><button class="deep" id="bWish"><svg viewBox="0 0 20 24"><path d="M4 3h12c2 5 2 10-1 15H5C2 13 2 8 4 3Z" fill="#b5532a"/><path d="M7.600 3.500C6.400 8 6.600 13 8 18M12.400 3.500c1.200 4.500 1 9.500-.4 14.500" stroke="#7d3115" stroke-width=".8" fill="none"/><path d="M10 21c-1.400-1-1-2.300 0-3.500 1 1.200 1.400 2.500 0 3.500Z" fill="#f08a2c"/></svg>放一盞許願燈</button></div>
   <div class="sub"><button class="quiet" id="bTg">用 Telegram 回覆</button><button class="quiet" id="bReplay">再看一次</button></div></div>
-<div id="tour"><div id="spots"></div><div class="bar"><span id="tally"></span><button class="quiet" id="bHome">返回賀卡</button></div><div id="pals"></div><button id="bTime" aria-label="切換夜晚、清晨、黃昏"></button></div>
+<div id="tour"><div id="spots"></div><div id="drops"></div><div class="bar"><span id="tally"></span><button class="quiet" id="bHome">返回賀卡</button></div><div id="pals"></div><button id="bTime" aria-label="切換夜晚、清晨、黃昏"></button><button id="bPass" aria-label="集章卡"><svg viewBox="0 0 24 24"><path d="M8.500 13.500c.7-1.700.9-2.700.4-4.200a3.300 3.300 0 1 1 6.200 0c-.5 1.500-.3 2.500.4 4.200"/><path d="M5 13.500h14v3.500H5zM6 20.500h12"/></svg><i>0</i></button><button id="bCam" aria-label="拍照"><canvas></canvas></button></div>
 <div id="play"><canvas id="gC"></canvas><div id="gText"><div class="lines"><p id="gAsk"></p><p id="gSay"></p></div><div class="rw"><button class="gold" id="gNext">下一個水晶球</button><button class="quiet" id="gBack">返回小鎮</button></div></div></div>
 
 <div class="slip" id="wish"><h3>寫下 2027 年的願望</h3><p>它會寫在燈上，飛過整個小鎮。</p><textarea id="wishText" maxlength="60" placeholder="我希望……"></textarea>
   <div class="rw"><button class="quiet" id="bWishCancel">返回賀卡</button><button class="gold" id="bLaunch">放飛許願燈</button></div></div>
 <div class="slip" id="after"><h3>你的燈升起來了</h3><p>小鎮的人也跟著放了燈。想把願望告訴寄卡的人嗎？</p>
   <div class="rw"><button class="gold" id="bTg2">用 Telegram 告訴對方</button><button class="quiet" id="bBack">返回賀卡</button></div></div>
+<div id="veil"></div>
+<div class="slip" id="pass"><h3>小鎮集章卡</h3><p id="passT"></p><div id="cells"></div><div class="rw"><button class="quiet" id="bPassX">返回小鎮</button><button class="gold" id="bCert">領取居民證</button></div></div>
+<div class="slip" id="cert"><img id="certI" alt="小鎮榮譽居民證"><p id="certT">長按圖片，也可以儲存。</p><div class="rw"><button class="quiet" id="bCertX">收下</button><button class="gold" id="bCertS">儲存或分享</button></div></div>
+<div class="slip" id="snap"><img id="snapI" alt="小鎮照片"><p id="snapT">長按圖片，也可以儲存。</p><div class="rw"><button class="quiet" id="bSnapX">返回小鎮</button><button class="gold" id="bSnapS">儲存或分享</button></div></div>
+<div id="flash"></div>
 <div id="lan" style="display:none"><canvas id="lanC"></canvas><span id="lanT"></span></div>
 
 <svg id="wink" viewBox="-12 -12 24 24"><path d="M0-11 2-2 11 0 2 2 0 11-2 2-11 0-2-2Z"/></svg>

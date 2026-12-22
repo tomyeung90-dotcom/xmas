@@ -305,3 +305,31 @@ body.touring #sky{opacity:.07!important}
 #music svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #music .no{opacity:1}#music.on .no{opacity:0}#music .yes{opacity:0}#music.on .yes{opacity:1}
 @media (prefers-reduced-motion:reduce){.aur,#glowC,.float,.aura,#ring g,#rays canvas{animation:none!important}}
+
+/* more to play with: train, gifts, stamp card */
+#railC{z-index:2;opacity:0;transition:opacity .6s ease}#snow{z-index:2}
+#tour{touch-action:none}#orn{position:absolute;left:0;top:0;pointer-events:none}
+#drops{position:absolute;inset:0;pointer-events:none}.drop{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;will-change:transform;touch-action:none}
+.drop canvas{position:absolute;left:0;top:0;transform:translate(-50%,-93.5%)}.drop.got{pointer-events:none}.drop.got canvas{animation:gotIt 1.25s ease both}
+@keyframes gotIt{0%{opacity:1}82%{opacity:1}100%{opacity:0}}
+#tour #bPass{position:absolute;right:calc(env(safe-area-inset-right) + 67px);top:calc(env(safe-area-inset-top) + 66px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(9,16,40,.72);box-shadow:0 0 0 1px rgba(233,201,141,.6)}
+#bPass svg{width:26px;height:26px;stroke:#ffe3a8;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#bPass i{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;font:600 13px/20px var(--tc);font-style:normal;color:#2a1c08;background:linear-gradient(180deg,#fbeec9,#dcb56d);opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s cubic-bezier(.3,1.8,.5,1)}
+#bPass.any i{opacity:1;transform:none}#bPass.full{background:linear-gradient(180deg,#fbeec9,#d9b26a)!important}#bPass.full svg{stroke:#4a300c}#bPass.hit{animation:hitP .7s ease}
+@keyframes hitP{0%{transform:none}30%{transform:scale(1.28)}60%{transform:scale(.94)}100%{transform:none}}
+#veil{position:fixed;inset:0;z-index:17;background:rgba(5,10,28,.58);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}#veil.on{opacity:1;visibility:visible}
+#pass{top:50%;padding:22px 16px 14px;transform:translate(-50%,calc(-50% + 18px))}#pass.on,#cert.on,#snap.on{transform:translate(-50%,-50%)}
+#pass h3{text-align:center;margin-bottom:2px}#pass p{text-align:center;text-wrap:balance;margin:0 8px 8px;font-size:14px;line-height:1.6}
+#cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 2px}#cells button{display:flex;flex-direction:column;align-items:center;padding:2px 0;border-radius:8px}
+#cells span{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:#55658f;text-align:center;white-space:nowrap}#cells b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
+#cells .fresh canvas{animation:stampIn .55s cubic-bezier(.2,.9,.3,1) both}@keyframes stampIn{0%{transform:scale(2.3) rotate(-16deg);opacity:0}55%{transform:scale(.93);opacity:1}75%{transform:scale(1.05)}100%{transform:none}}
+#pass .rw{margin-top:8px;justify-content:center}#pass .gold{padding:11px 22px}
+#cert{top:50%;width:min(84vw,46vh,380px);padding:14px 14px 12px;text-align:center;transform:translate(-50%,calc(-50% + 18px))}#cert img,#snap img{display:block;width:100%;height:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;box-shadow:0 2px 12px rgba(20,34,80,.22)}
+#cert img{aspect-ratio:3/4}#cert p,#snap p{margin:9px 0 0;font-size:13.5px}#cert .rw,#snap .rw{margin-top:8px;justify-content:center}#cert .gold,#snap .gold{padding:11px 20px;white-space:nowrap}#cert .quiet,#snap .quiet{white-space:nowrap}
+@media (max-height:660px){#pass{padding:14px 12px 8px}#pass p{margin-bottom:4px;line-height:1.45}#cells{gap:3px 2px}#cells canvas{width:62px!important;height:62px!important}#cells span{font-size:12px;line-height:1.3}#cells b{font-size:13px}}
+@media (max-height:480px){#pass{width:min(92vw,640px)}#cells{grid-template-columns:repeat(9,1fr)}#cells canvas{width:52px!important;height:52px!important}}
+#snap{top:50%;width:min(88vw,760px);padding:10px 10px 12px;text-align:center;transform:translate(-50%,calc(-50% + 40px)) rotate(-2.5deg)}#snap::after{display:none}
+#snap.on img{animation:develop 2.2s ease-out both}@keyframes develop{0%{filter:brightness(2.6) contrast(.35) saturate(.2)}100%{filter:none}}
+#tour #bCam{position:absolute;pointer-events:auto;touch-action:none}#bCam canvas{transform-origin:50% 95%;animation:camN 7s ease-in-out infinite}#bCam.go canvas{animation:camG .56s ease-in-out 3}
+@keyframes camN{0%,88%,100%{transform:none}91%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}97%{transform:rotate(-2deg)}}@keyframes camG{0%,100%{transform:none}40%{transform:scale(1.06,.95)}}
+#flash{position:fixed;inset:0;z-index:29;pointer-events:none;background:#fff;opacity:0}#flash.on{animation:flashA .7s ease-out}@keyframes flashA{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
