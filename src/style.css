@@ -227,15 +227,46 @@ canvas{display:block}
 .quiet{padding:9px 14px;font-size:14.5px;letter-spacing:.06em;color:#dfe9fa;text-decoration:underline;text-decoration-color:rgba(223,233,250,.4);text-underline-offset:6px;text-shadow:0 1px 8px rgba(0,4,24,.9)}
 button:active{transform:scale(.97)}
 
-/* optional corners */
+/* the village and its six globes */
+#acts .main,#acts .sub{display:flex;align-items:center;justify-content:center;gap:12px}
+#acts .main button{padding:14px 20px;white-space:nowrap}
+.town,.deep{display:inline-flex;align-items:center;gap:9px;border-radius:30px;font-weight:600;font-size:16.5px;letter-spacing:.09em}
+.town{position:relative;color:#fff4dc;background:linear-gradient(180deg,#c23a49,#9a2234 58%,#7c1728);box-shadow:0 0 0 1.5px #f0cf92,inset 0 1px 0 rgba(255,214,204,.5),0 8px 26px rgba(0,2,16,.55)}
+.town:after{content:"";position:absolute;inset:-1px;border-radius:32px;box-shadow:0 0 0 2px rgba(255,214,146,.95),0 0 26px 7px rgba(255,176,104,.75);animation:call 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes call{0%,100%{opacity:0;transform:scale(1)}50%{opacity:1;transform:scale(1.035)}}
+.deep{color:#fdf0d4;background:rgba(12,22,56,.9);box-shadow:0 0 0 1px rgba(233,201,141,.7),0 8px 26px rgba(0,2,16,.5)}
+.town svg,.deep svg{width:22px;height:25px;flex:none}
+@media (max-width:372px){#acts .main{gap:9px}#acts .main button{padding:13px 13px;font-size:15px;letter-spacing:.04em}}
 #tour{position:fixed;inset:0;z-index:13;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
-#tour.on{opacity:1;visibility:visible}
-#tour .bar{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 13px);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
-#tour .bar button{pointer-events:auto}
+#tour.on{opacity:1;visibility:visible}#tour.on.dimmed{opacity:0;visibility:hidden;transition-duration:.5s}
+#tour .bar{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 13px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+#tour .bar button{pointer-events:auto}#tour .bar .gold{margin-top:6px;padding:11px 26px}
 #tally{padding:9px 20px;border-radius:24px;font-size:16px;font-weight:600;letter-spacing:.06em;color:#fff6e4;background:rgba(9,16,40,.86);box-shadow:0 0 0 1px rgba(233,201,141,.55)}
-.spot{position:absolute;display:grid;place-items:center}
-.spot svg,#wink{width:25px;height:25px;fill:#fff3d2;overflow:visible;filter:drop-shadow(0 0 5px rgba(255,205,120,.95));animation:wink 2.9s ease-in-out infinite}
-.spot.seen svg{width:12px;height:12px;fill:#c9dbf7;opacity:.5;animation:none;filter:none}
+body.touring #sky{opacity:.07!important}
+.orb{position:absolute;display:flex;flex-direction:column;align-items:center;animation:bob 5.4s var(--d) ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 -4px}50%{translate:0 5px}}
+.orb:before{content:"";position:absolute;left:4%;top:0;width:92%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 26px 6px rgba(168,204,255,.4)}
+.orb canvas{position:relative}
+.orb span{position:relative;margin-top:5px;padding:4px 11px;border-radius:14px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.05em;color:#fff6e4;background:rgba(9,16,40,.82)}
+.orb.next:before{animation:calls 1.9s ease-out infinite}
+@keyframes calls{0%{box-shadow:0 0 0 0 rgba(255,220,156,.95),0 0 30px 8px rgba(255,190,112,.75)}100%{box-shadow:0 0 0 20px rgba(255,220,156,0),0 0 30px 8px rgba(255,190,112,.75)}}
+.orb.done:before{box-shadow:0 0 26px 8px rgba(255,204,128,.72)}.orb.done span{color:#2a1c08;background:linear-gradient(180deg,#fbeec9,#e3c07d)}
+.orb.flare:before{box-shadow:0 0 50px 22px rgba(255,214,140,.95);transition:box-shadow .5s}
+.finger{position:absolute;left:52%;top:44%;width:44px;height:44px;fill:#fff;stroke:#142150;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 3px 7px rgba(0,4,24,.6));animation:poke 1.9s ease-in-out infinite;pointer-events:none}
+@keyframes poke{0%,100%{transform:translate(9px,11px)}40%,55%{transform:none}}
+#play{position:fixed;inset:0;z-index:20;visibility:hidden;opacity:0;background:radial-gradient(80% 62% at 50% 42%,rgba(8,15,44,.62),rgba(4,8,24,.9));transition:opacity .4s ease,visibility .4s}
+#play.on{visibility:visible;opacity:1}#play.swap{visibility:visible;opacity:1}
+#gC{position:absolute;touch-action:none;cursor:pointer;transition:transform .85s cubic-bezier(.2,.8,.25,1),opacity .4s ease;filter:drop-shadow(0 18px 34px rgba(0,3,20,.55))}
+#play.swap #gC{transform:translateY(-26px) scale(.86);opacity:0}#play.swap #gText{opacity:0;transition:opacity .3s}
+#gText{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+#gText .lines{position:relative;height:48px;width:100%}
+#gText p{position:absolute;left:50%;top:0;margin:0;white-space:nowrap;transform:translateX(-50%);transition:opacity .5s ease,transform .5s ease}
+#gAsk{padding:12px 24px;border-radius:30px;font-size:17px;font-weight:600;letter-spacing:.07em;color:#fff6e4;background:rgba(9,16,40,.92);box-shadow:0 0 0 1px rgba(233,201,141,.7)}
+#gSay{padding:10px 20px 11px;border-radius:3px;font:19px/1.4 var(--hand);color:var(--ink);background:var(--grain),#f6f7fb;box-shadow:0 8px 24px rgba(0,3,20,.45),inset 0 0 0 1px rgba(201,163,94,.6);opacity:0}
+#gText p#gSay{transform:translate(-50%,8px)}.won #gText p#gSay{opacity:1;transform:translate(-50%,0)}.won #gAsk{opacity:0}
+#gText .rw{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px}.won #gBack.last{display:none}#gNext{display:none}.won #gNext{display:inline-flex;animation:come .6s ease both}
+@media (max-width:372px){#gAsk{font-size:15.5px;padding:12px 18px}#gSay{font-size:17px}.orb span{font-size:13px;padding:3px 8px}}
+#wink{width:25px;height:25px;fill:#fff3d2;overflow:visible;filter:drop-shadow(0 0 5px rgba(255,205,120,.95));animation:wink 2.9s ease-in-out infinite}
 @keyframes wink{0%,100%{transform:scale(.5) rotate(0);opacity:.4}50%{transform:scale(1) rotate(45deg);opacity:1}}
 #wink{position:fixed;z-index:10;pointer-events:none;visibility:hidden}#wink.on{visibility:visible}
 #say{position:fixed;z-index:27;pointer-events:none;white-space:nowrap;padding:8px 15px 9px;border-radius:3px;font:17px/1.4 var(--hand);color:var(--ink);background:var(--grain),#f6f7fb;box-shadow:0 8px 24px rgba(0,3,20,.45),inset 0 0 0 1px rgba(201,163,94,.6);opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
