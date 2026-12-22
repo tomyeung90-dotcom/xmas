@@ -26,9 +26,9 @@ canvas{display:block}
 .fly #farC,.fly #near{transition:transform 2.6s cubic-bezier(.62,0,.2,1)}
 #skyD,#skyK{opacity:0;transition:opacity 2.6s ease;pointer-events:none}#sun{border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#fffdf2 0 13%,#ffeeb4 15%,rgba(255,222,140,.62) 21%,rgba(255,206,120,.2) 42%,rgba(255,200,120,0) 68%);transition:transform 3s cubic-bezier(.3,.6,.3,1),opacity 1.6s ease}
 .t-day #skyD,.t-dusk #skyD,.t-dusk #skyK,.t-day #sun,.t-dusk #sun{opacity:1}.t-dusk #sun{filter:sepia(.3) saturate(1.9) hue-rotate(-18deg)}
-#farC,#townC,#treeC,#folkC,#hideC,#glowC{transition:filter 2.6s ease,opacity 2.6s ease}.fly #farC{transition:transform 2.6s cubic-bezier(.62,0,.2,1),filter 2.6s ease}
-.t-day #farC{filter:brightness(1.42) saturate(.62)}.t-day #townC{filter:brightness(1.2) saturate(.82)}.t-day #treeC{filter:brightness(1.25)}.t-day #glowC{opacity:.18;animation:none}
-.t-dusk #farC{filter:hue-rotate(44deg) saturate(1.1) brightness(1.1)}.t-dusk #townC{filter:hue-rotate(26deg) saturate(1.05) brightness(1.05)}
+#farC,#townB,#townC,#cornC,#treeC,#folkC,#hideC,#glowC{transition:filter 2.6s ease,opacity 2.6s ease}.fly #farC{transition:transform 2.6s cubic-bezier(.62,0,.2,1),filter 2.6s ease}
+.t-day #farC{filter:brightness(1.42) saturate(.62)}.t-day #townB,.t-day #cornC,.t-day #townC{filter:brightness(1.2) saturate(.82)}.t-day #treeC{filter:brightness(1.25)}.t-day #glowC{opacity:.18;animation:none}
+.t-dusk #farC{filter:hue-rotate(44deg) saturate(1.1) brightness(1.1)}.t-dusk #townB,.t-dusk #cornC,.t-dusk #townC{filter:hue-rotate(26deg) saturate(1.05) brightness(1.05)}
 #tree.shake{animation:shake .75s ease-out}@keyframes shake{0%,100%{transform:none}15%{transform:rotate(1.7deg)}32%{transform:rotate(-1.500deg)}50%{transform:rotate(1deg)}68%{transform:rotate(-.7deg)}84%{transform:rotate(.3deg)}}
 #glowC{animation:hearth 5s ease-in-out infinite}
 @keyframes hearth{0%,100%{opacity:1}30%{opacity:.86}46%{opacity:.97}70%{opacity:.82}}
@@ -307,7 +307,7 @@ body.touring #sky{opacity:.07!important}
 @media (prefers-reduced-motion:reduce){.aur,#glowC,.float,.aura,#ring g,#rays canvas{animation:none!important}}
 
 /* more to play with: train, gifts, stamp card */
-#railC{z-index:2;opacity:0;transition:opacity .6s ease}#snow{z-index:2}
+#railC,#railB{opacity:0;transition:opacity .9s ease;pointer-events:none}.touring #railC,.touring #railB{opacity:1}
 #tour{touch-action:none}#orn{position:absolute;left:0;top:0;pointer-events:none}
 #drops{position:absolute;inset:0;pointer-events:none}.drop{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;will-change:transform;touch-action:none}
 .drop canvas{position:absolute;left:0;top:0;transform:translate(-50%,-93.5%)}.drop.got{pointer-events:none}.drop.got canvas{animation:gotIt 1.25s ease both}

@@ -6,7 +6,7 @@ const CARD = {
     '多謝你今年的陪伴同分享。',
     '願這個冬天有暖暖的燈光陪你，新的一年平安、順利，遇到的人都待你溫柔。'
   ],
-  from: '來自螢幕另一邊的朋友',
+  from: '螢幕另一邊的 🔥',
   date: '2026 年冬',
   sign: '天蠍座',
   starWish: '願你在每個寒冷的冬夜，都有星光作伴',
@@ -35,7 +35,7 @@ const CARD = {
   giftsAll: '六份禮物，都掛到樹上了',
   stamp: '集到第一個印章，按這裡看看',
   photo: { ask: '大家看這邊，三、二、一！', line: '二〇二六年冬，攝於冬日小鎮', wish: '2027 年的願望：' },
-  cert: { title: '小鎮榮譽居民證', home: '聖誕樹旁，亮燈的小屋', skill: '跳舞，逗小朋友笑', until: '每一個冬天', note: '隨時回來看雪、敲門、逗貓', by: '冬日小鎮　二〇二六年聖誕', seal: '冬日小鎮' },
+  cert: { title: '小鎮榮譽居民證', home: '聖誕樹旁，亮燈的小屋', skill: '跳舞，逗小朋友笑', until: '每一個冬天', note: '隨時回來看雪、敲門、逗貓', by: '簽發人 🔥　二〇二六年聖誕', seal: '冬日小鎮' },
   allFound: '六個水晶球，都亮起來了'
 };
 /* ===================================================================== */
@@ -89,7 +89,7 @@ function paintFar(){
 }
 const lowY = x => H - (30 + 7*Math.sin((x-W/2)/(110*U) + 3.4))*U, hB = x => H - (128 + 15*Math.sin((x-W/2)/(150*U) + 2.1) + 6*Math.sin((x-W/2)/(61*U)))*U, hF = x => H - (74 + 9*Math.sin((x-W/2)/(128*U) + .4) + 3*Math.sin((x-W/2)/(47*U) + 2))*U;
 function paintTown(){
-  TOWN = {top: H - 400*U, h: 400*U + 170}; const c = $('#townC'), g = fit(c, W, TOWN.h), gl = $('#glowC'); c.style.top = gl.style.top = TOWN.top + 'px'; g.translate(0, -TOWN.top);
+  TOWN = {top: H - 400*U, h: 400*U + 170}; const c = $('#townC'), c0 = $('#townB'), gl = $('#glowC'); let g = fit(c0, W, 340*U); c0.style.top = c.style.top = gl.style.top = TOWN.top + 'px'; g.translate(0, -TOWN.top);
   const r = seeded(8), end = TOWN.top + TOWN.h, X = u => W/2 + u*U, bank = (f, a, b, m) => { const k = g.createLinearGradient(0, f(W/2) - 12*U, 0, f(W/2) + m*U); k.addColorStop(0, a); k.addColorStop(1, b); g.fillStyle = k; g.beginPath(); g.moveTo(0, end); for (let x = 0; x <= W + 6; x += 6) g.lineTo(x, f(x)); g.lineTo(W, end); g.fill(); g.strokeStyle = 'rgba(248,251,255,.75)'; g.lineWidth = 1.4; g.beginPath(); for (let x = 0; x <= W + 6; x += 6) x ? g.lineTo(x, f(x) + .6) : g.moveTo(x, f(x) + .6); g.stroke(); };
   OUT = {lights:[], smoke:[], pools:[]};
   const P = [{wall:'#5a5597',wall2:'#403f7a',side:'#39407c',side2:'#2b3265'},{wall:'#84506a',wall2:'#603e62',side:'#503a62',side2:'#3a2e55',door:'#1f5560'},{wall:'#3f6d8c',wall2:'#30507a',side:'#2d4a76',side2:'#243a64',door:'#7c2f3d'},{wall:'#6b5a86',wall2:'#4b4474',side:'#3f3d70',side2:'#30315e',door:'#26525c'}];
@@ -99,7 +99,7 @@ function paintTown(){
   church(g, X(212), hB(X(212)) + 18*U, 62*U, OUT);
   [[-262,66],[-158,58],[262,72],[160,50],[-370,80],[370,62],[-476,70],[474,78]].forEach(([u,h]) => pine(g, X(u), hB(X(u)) + 26*U, h*U, r));
   for (let x = -40; x < W + 80; x += 90*U) spr(g, GLOW.mist, x, H - 92*U, 60*U, .5);
-  bank(hF, '#eff5ff', '#a9c0e6', 90);
+  g = fit(c, W, TOWN.h); g.translate(0, -TOWN.top); bank(hF, '#eff5ff', '#a9c0e6', 90);
   house(g, X(-124), hF(X(-124)) + 14*U, 88*U, {...P[1]}, OUT); house(g, X(126), hF(X(126)) + 13*U, 92*U, {...P[0], flip:1, plan:2}, OUT);
   if (W > 560*U){ house(g, X(-262), hF(X(-262)) + 16*U, 84*U, {...P[2], flip:1}, OUT); house(g, X(268), hF(X(268)) + 16*U, 86*U, {...P[3], plan:2}, OUT); pine(g, X(-196), hF(X(-196)) + 12*U, 82*U, r); pine(g, X(200), hF(X(200)) + 12*U, 70*U, r); }
   if (W > 860*U){ house(g, X(-410), hF(X(-410)) + 18*U, 90*U, {...P[3]}, OUT); house(g, X(414), hF(X(414)) + 18*U, 88*U, {...P[1], flip:1}, OUT); pine(g, X(-338), hF(X(-338)) + 12*U, 96*U, r); pine(g, X(342), hF(X(342)) + 12*U, 88*U, r); }
@@ -109,6 +109,7 @@ function paintTown(){
   for (let i = 0; i < 15; i++){ const t = i/14, x = X(lerp(-92, -24, t) + Math.sin(t*4)*5), y = hF(W/2) + lerp(26, 38, t)*U; g.beginPath(); g.ellipse(x + (i%2 ? 1.7 : -1.7)*U, y, 2.1*U, 1.05*U, -.3, 0, TAU); g.fill(); }
   bank(lowr, '#fbfdff', '#c3d4ef', 60);
   g.fillStyle = 'rgba(255,255,255,.95)'; for (let i = 0; i < W/7; i++){ g.globalAlpha = .3 + r()*.6; g.fillRect(r()*W, H - r()*66*U, 1, 1); } g.globalAlpha = 1;
+  { const c1 = $('#cornC'), wide1 = W > 700; c1.style.display = wide1 ? '' : 'none'; if (wide1){ g = fit(c1, W, 280*U); c1.style.top = H - 250*U + 'px'; g.translate(0, -(H - 250*U)); } }
   if (W > 700){ pine(g, 26*U, H + 14*U, 236*U, r, {dark:'#0a1a3a', mid:'#1a3666'}); pine(g, 96*U, H + 20*U, 150*U, r, {dark:'#0a1a3a', mid:'#1a3666'}); pine(g, W - 30*U, H + 14*U, 216*U, r, {dark:'#0a1a3a', mid:'#1a3666'}); }
   const q = fit(gl, W, TOWN.h, 1); q.translate(0, -TOWN.top); q.globalCompositeOperation = 'lighter';
   OUT.pools.forEach(([x,y,a,b]) => { q.save(); q.translate(x, y); q.scale(1, b/a); spr(q, GLOW.warm, 0, 0, a*1.25, .5); q.restore(); }); OUT.lights.forEach(([x,y,a,s]) => spr(q, GLOW.warm, x, y, a*1.5, s*.62));
@@ -215,7 +216,7 @@ let xG = null, fogReady = false, grid = [], gridDone = 0, drips = [];
 function paintFog(){
   const {x,y,w,h} = WR; xG = fit($('#fog'), W, H); const g = xG; g.save(); g.beginPath(); g.rect(x - 4, y - 4, w + 8, h + 8); g.clip();
   let [a, ag] = off(W/12, H/12, 1); ag.imageSmoothingQuality = 'high'; const D = (c, X, Y, ww, hh) => ag.drawImage(c, X/12, Y/12, ww/12, hh/12);
-  D($('#skyC'), 0, 0, W, H); D($('#farC'), 0, FAR.top + camY*.82 + farX, W, FAR.h); D($('#townC'), 0, TOWN.top + camY, W, TOWN.h); ag.globalCompositeOperation = 'lighter'; D($('#glowC'), 0, TOWN.top + camY, W, TOWN.h); ag.globalCompositeOperation = 'source-over'; D($('#treeC'), TB.x, TB.y + camY, TB.w, TB.h);
+  D($('#skyC'), 0, 0, W, H); D($('#farC'), 0, FAR.top + camY*.82 + farX, W, FAR.h); D($('#townB'), 0, TOWN.top + camY, W, 340*U); D($('#townC'), 0, TOWN.top + camY, W, TOWN.h); ag.globalCompositeOperation = 'lighter'; D($('#glowC'), 0, TOWN.top + camY, W, TOWN.h); ag.globalCompositeOperation = 'source-over'; D($('#treeC'), TB.x, TB.y + camY, TB.w, TB.h); if (W > 700) D($('#cornC'), 0, H - 250*U + camY, W, 280*U);
   for (const k of [7, 4, 2]){ const [b, bg] = off(W/k, H/k, 1); bg.imageSmoothingEnabled = true; bg.imageSmoothingQuality = 'high'; bg.drawImage(a, 0, 0, W/k, H/k); a = b; }
   g.imageSmoothingQuality = 'high'; g.drawImage(a, 0, 0, W, H);
   const v = g.createRadialGradient(x+w/2, y+h*.52, w*.1, x+w/2, y+h*.5, h*.72); v.addColorStop(0, 'rgba(176,197,230,.56)'); v.addColorStop(.55, 'rgba(192,210,238,.66)'); v.addColorStop(1, 'rgba(232,240,252,.9)'); g.fillStyle = v; g.fillRect(x - 4, y - 4, w + 8, h + 8);
@@ -328,7 +329,7 @@ function paintLake(){
   g.save(); g.beginPath(); g.moveTo(0, end); for (let x = 0; x <= W + 4; x += 4) g.lineTo(x, S(x)); g.lineTo(W, end); g.closePath(); g.clip();
   const ice = g.createLinearGradient(0, H - 12*U, 0, end); [[0,'#27468b'],[.3,'#3d66ae'],[.7,'#6d97d3'],[1,'#a4c4ec']].forEach(([o,k]) => ice.addColorStop(o, k)); g.fillStyle = ice; g.fillRect(0, top, W, h);
   // the village upside down in the ice, softened by the frost
-  const q = 9; let [sm, sg] = off(W/q, h/q, 1); sg.imageSmoothingQuality = 'high'; sg.scale(1/q, 1/q); sg.translate(0, -top); sg.save(); sg.translate(0, 2*H - 24*U); sg.scale(1, -1); sg.drawImage($('#farC'), 0, FAR.top + 40*U, W, FAR.h); sg.drawImage($('#townC'), 0, 0, $('#townC').width, Math.round((H - 30*U - TOWN.top)*DPR), 0, TOWN.top, W, H - 30*U - TOWN.top); sg.drawImage($('#treeC'), TB.x, TB.y, TB.w, TB.h); sg.globalCompositeOperation = 'lighter'; sg.drawImage($('#glowC'), 0, TOWN.top, W, TOWN.h); ['#lt1','#lt2'].forEach(s => sg.drawImage($(s), TB.x, TB.y, TB.w, TB.h)); sg.restore();
+  const q = 9; let [sm, sg] = off(W/q, h/q, 1); sg.imageSmoothingQuality = 'high'; sg.scale(1/q, 1/q); sg.translate(0, -top); sg.save(); sg.translate(0, 2*H - 24*U); sg.scale(1, -1); sg.drawImage($('#farC'), 0, FAR.top + 40*U, W, FAR.h); sg.drawImage($('#townB'), 0, TOWN.top, W, 340*U); sg.drawImage($('#townC'), 0, 0, $('#townC').width, Math.round((H - 30*U - TOWN.top)*DPR), 0, TOWN.top, W, H - 30*U - TOWN.top); sg.drawImage($('#treeC'), TB.x, TB.y, TB.w, TB.h); if (W > 700) sg.drawImage($('#cornC'), 0, H - 250*U, W, 280*U); sg.globalCompositeOperation = 'lighter'; sg.drawImage($('#glowC'), 0, TOWN.top, W, TOWN.h); ['#lt1','#lt2'].forEach(s => sg.drawImage($(s), TB.x, TB.y, TB.w, TB.h)); sg.restore();
   for (const k of [5, 3, 1.7]){ const [n2, ng] = off(W/k, h/k, 1); ng.imageSmoothingQuality = 'high'; ng.drawImage(sm, 0, 0, W/k, h/k); sm = n2; }
   g.imageSmoothingQuality = 'high'; g.globalAlpha = .46; g.drawImage(sm, 0, top, W, h); g.globalAlpha = 1; const veil = g.createLinearGradient(0, H, 0, end); veil.addColorStop(0, 'rgba(60,100,176,0)'); veil.addColorStop(.75, 'rgba(120,164,222,.72)'); veil.addColorStop(1, 'rgba(150,190,234,.9)'); g.fillStyle = veil; g.fillRect(0, top, W, h);
   for (let i = 0; i < 9; i++){ const x = r()*W, y = H + (.08 + r()*.8)*LC(); g.save(); g.translate(x, y); g.scale(1, .2); spr(g, GLOW.soft, 0, 0, (60 + r()*130)*U, .1 + r()*.1); g.restore(); }
@@ -447,7 +448,8 @@ function paintSeal(){
   const g = fit($('#sealC'), 120, 120, 2), n = noise1(4), R = a => 50 + 5*n((a/TAU)*9 + 20) + 2.5*Math.sin(a*3 + 1), blob = (k, dx = 0, dy = 0) => { g.beginPath(); for (let i = 0; i <= 90; i++){ const a = i/90*TAU, q = (i === 90 ? R(0) : R(a)*lerp(1, R(0)/R(TAU), i/90))*k; g.lineTo(60 + dx + Math.cos(a)*q, 60 + dy + Math.sin(a)*q); } g.closePath(); };
   g.save(); g.shadowColor = 'rgba(20,16,50,.45)'; g.shadowBlur = 12; g.shadowOffsetY = 5; g.fillStyle = '#7c1f2b'; blob(1); g.fill(); g.restore(); let k = g.createRadialGradient(42, 36, 4, 60, 60, 60); k.addColorStop(0, '#d8606a'); k.addColorStop(.4, '#a93240'); k.addColorStop(1, '#701a27'); g.fillStyle = k; blob(.98); g.fill();
   k = g.createLinearGradient(30, 24, 92, 98); k.addColorStop(0, '#641521'); k.addColorStop(.5, '#a12d3b'); k.addColorStop(1, '#d6646c'); g.strokeStyle = k; g.lineWidth = 3.4; g.beginPath(); g.arc(60, 60, 39, 0, TAU); g.stroke(); g.fillStyle = 'rgba(112,24,36,.4)'; g.beginPath(); g.arc(60, 60, 37, 0, TAU); g.fill();
-  for (const [dx, dy, w, k2] of [[1.5,1.9,5.2,'rgba(80,12,24,.8)'],[-.9,-1.1,4.8,'#e88f91'],[0,0,4.2,'#c14c58']]){ g.strokeStyle = k2; snowflake(g, 60 + dx, 60 + dy, 29, w, .26); }
+  const flame = (dx, dy, z) => { const p = (x, y) => [60 + dx + (x - 60)*z, 62 + dy + (y - 62)*z], M = (...a) => g.moveTo(...p(...a)), B = (a, b, c, d, e, f) => g.bezierCurveTo(...p(a, b), ...p(c, d), ...p(e, f)); g.beginPath(); M(61, 28); B(66, 38, 82, 47, 82, 67); B(82, 82, 72, 91, 60, 91); B(47, 91, 38, 82, 38, 69); B(38, 60, 43, 54, 47, 47); B(48, 53, 50, 56, 53, 57); B(52, 47, 55, 36, 61, 28); g.closePath(); }, core = (dx, dy) => { g.beginPath(); g.moveTo(61 + dx, 61 + dy); g.bezierCurveTo(64 + dx, 67 + dy, 71 + dx, 71 + dy, 70 + dx, 79 + dy); g.bezierCurveTo(69 + dx, 85 + dy, 65 + dx, 87 + dy, 60 + dx, 87 + dy); g.bezierCurveTo(54 + dx, 87 + dy, 50 + dx, 83 + dy, 50 + dx, 77 + dy); g.bezierCurveTo(50 + dx, 70 + dy, 58 + dx, 68 + dy, 61 + dx, 61 + dy); g.closePath(); };
+  g.fillStyle = 'rgba(76,10,22,.8)'; flame(1.700, 2.100, 1); g.fill(); g.fillStyle = '#eb9596'; flame(-1, -1.300, 1); g.fill(); k = g.createLinearGradient(44, 34, 78, 92); k.addColorStop(0, '#d2606a'); k.addColorStop(1, '#ab3543'); g.fillStyle = k; flame(0, 0, .985); g.fill(); g.fillStyle = 'rgba(88,14,26,.62)'; core(-.8, -1); g.fill(); g.fillStyle = 'rgba(238,150,152,.8)'; core(1, 1.200); g.fill(); g.fillStyle = '#a02f3d'; core(0, 0); g.fill();
 }
 function fillLetter(){ const m = $('#msg'); m.innerHTML = ''; let n = 0; CARD.message.forEach(t => { const p = document.createElement('p'); p.className = 'ms'; const a = [...t], keep = a.length - 4; let host = p; a.forEach((c, i) => { if (i === keep && a.length > 8){ host = document.createElement('span'); host.style.whiteSpace = 'nowrap'; p.appendChild(host); } const s = document.createElement('span'); s.className = 'c'; s.textContent = c; s.style.animationDelay = (n*.058).toFixed(2) + 's'; n += /[，。、！？]/.test(c) ? 4.5 : 1; host.appendChild(s); }); n += 5; m.appendChild(p); }); return n*58 + 700; }
 function fitLetter(){ const l = $('#letter'); for (let f = Math.min(22, CW*.058); f > 11; f -= .25){ card.style.setProperty('--fs', f + 'px'); if (l.children[0].offsetHeight + $('#msg').offsetHeight + l.children[2].offsetHeight + f*.5 <= l.clientHeight) break; } }
