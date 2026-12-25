@@ -45,9 +45,9 @@ function balloon(g, x, y, s){ g.save(); g.translate(x, y); g.scale(s, s); const 
 /* clues take turns; each comes with a ring where the finger should go */
 const CLUES = [
   {k:'train', t:() => RAIL.open.size ? '還有車廂未打開，逐節輕觸' : '星光列車來了，逐節輕觸車廂', call:startTrain, ready:() => RAIL.on && RAIL.x < W - 118*RAIL.s && carNext() >= 0, at:() => { const i = carNext(); return i < 0 ? null : [carX(i), railY(carX(i)) - 18*RAIL.s]; }, go:1},
-  {k:'sky', t:() => TM.n === 1 ? '輕觸天空，放出白鴿' : '輕觸夜空，放一朵煙花', at:() => W > H*1.050 ? [W*.5, H*.5] : [W*.17, H*.645]}, {k:'home', t:() => '敲敲小屋，看看誰在家', at:() => [W/2 + 126*U, hF(W/2 + 126*U) - 22*U + camY]},
+  {k:'sky', t:() => TM.n === 1 ? '輕觸天空，放出白鴿' : '輕觸夜空，放一朵煙花', at:() => W > H*1.050 ? [W*.5, H*.5] : mini() ? [W*.24, H*.42] : [W*.17, H*.645]}, {k:'home', t:() => '敲敲小屋，看看誰在家', at:() => [W/2 + 126*U, hF(W/2 + 126*U) - 22*U + camY]},
   {k:'gift', t:() => DROPS.some(d => d.st !== 'open') ? '輕觸禮物，看看裡面有甚麼' : '輕觸雪橇，會掉下禮物', call:() => { if (!SLG.on && SLG.t < -.1) SLG.t = -.1; }, ready:() => DROPS.some(d => d.st !== 'open') || (SLG.on && SLG.x < W*.86 && SLG.x > W*.34), at:() => { const d = DROPS.find(q => q.st !== 'open'); return d ? [d.x, d.y - 14*d.z] : SLG.on ? [SLG.x, SLG.y] : null; }, go:1},
-  {k:'ink', t:() => '用手指在天空畫畫，會留下星光', at:() => W > H*1.050 ? [W*.5, H*.49] : [W*.5, H*.665], m:'wipe'}, {k:'time', t:() => TM.n ? '輕觸太陽，時間就會走' : '輕觸月亮，小鎮就會天亮', at:() => sunAt()},
+  {k:'ink', t:() => '用手指在天空畫畫，會留下星光', at:() => W > H*1.050 ? [W*.5, H*.49] : mini() ? [W*.5, H*.43] : [W*.5, H*.665], m:'wipe'}, {k:'time', t:() => TM.n ? '輕觸太陽，時間就會走' : '輕觸月亮，小鎮就會天亮', at:() => sunAt()},
   {k:'tree', t:() => '搖一搖這棵聖誕樹', at:() => [W/2, TB.y + TB.h*.52 + camY]}, {k:'pals', t:() => '五隻小動物躲在鎮裡，找找看', at:() => null}, {k:'ball', t:() => '輕觸雪地，扔一個雪球', at:() => [W/2 - (W > 760 ? 260 : 96)*U, H - 30*U + camY]},
   {k:'photo', t:() => '輕觸相機，拍下你的小鎮', at:() => { const [x, y] = camAt(); return [x, y - 40*Math.max(U, .84)]; }}];
 const sunAt = () => TM.n === 2 ? center($('#sun')) : [MOON.x, MOON.y];

@@ -333,3 +333,11 @@ body.touring #sky{opacity:.07!important}
 #tour #bCam{position:absolute;pointer-events:auto;touch-action:none}#bCam canvas{transform-origin:50% 95%;animation:camN 7s ease-in-out infinite}#bCam.go canvas{animation:camG .56s ease-in-out 3}
 @keyframes camN{0%,88%,100%{transform:none}91%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}97%{transform:rotate(-2deg)}}@keyframes camG{0%,100%{transform:none}40%{transform:scale(1.06,.95)}}
 #flash{position:fixed;inset:0;z-index:29;pointer-events:none;background:#fff;opacity:0}#flash.on{animation:flashA .7s ease-out}@keyframes flashA{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+
+/* phone: one quiet row on top, the globes under it, and the sky left open */
+.mini #tour .bar{position:static;display:block}.mini #tour #bHome{position:absolute;left:calc(env(safe-area-inset-left) + 11px);top:calc(env(safe-area-inset-top) + 12px);height:44px;margin:0;padding:0 13px;border-radius:22px;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.mini #tour #bHome.quiet{background:rgba(9,16,40,.72);box-shadow:0 0 0 1px rgba(214,230,255,.28)}
+.mini #tally{position:absolute;left:102px;right:174px;top:calc(env(safe-area-inset-top) + 12px);padding:0;text-align:center;line-height:44px;font-size:14px;letter-spacing:.02em;white-space:nowrap;background:none;box-shadow:none;text-shadow:0 1px 6px rgba(5,10,28,.9)}
+.mini #tour #bTime,.mini #tour #bPass{top:calc(env(safe-area-inset-top) + 12px);width:44px;height:44px}.mini #tour #bTime{right:calc(env(safe-area-inset-right) + 64px)}.mini #tour #bPass{right:calc(env(safe-area-inset-right) + 116px)}
+.mini .orb span{margin-top:3px;padding:2px 7px;font-size:13px;letter-spacing:.02em}.mini .orb:before{box-shadow:0 0 14px 3px rgba(168,204,255,.45)}.mini .orb.done:before{box-shadow:0 0 14px 4px rgba(255,204,128,.75)}
+.mini .orb .finger{width:30px;height:30px}
